@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Blog Writer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <main class="page">
+    <header class="header">
+      <h1>AI Blog Writer</h1>
+      <p>Generate SEO-optimized educational blogs in seconds</p>
+    </header>
+
+    <section class="layout">
+      <aside class="panel form-panel">
+        <label for="keyword">Enter keyword/topic</label>
+        <input id="keyword" type="text" placeholder="e.g., COMEDK UGET 2026 Registration" />
+
+        <button id="generateBtn" type="button">
+          <span class="sparkle">✦</span>
+          Generate Blog
+        </button>
+
+        <div class="status-wrap">
+          <h3>Generation Progress</h3>
+          <p id="statusText">Waiting for input...</p>
+          <div class="progress">
+            <span id="progressBar"></span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel result-panel">
+        <div id="emptyState" class="empty">
+          <div class="empty-icon">✧</div>
+          <p>Enter a keyword and click Generate to create your blog</p>
+        </div>
+
+        <div id="resultState" class="hidden">
+          <h2 id="blogTitle"></h2>
+          <p class="muted" id="resultMessage"></p>
+
+          <div class="result-grid">
+            <a id="docxLink" class="download-card" href="/download/docx">
+              <div>DOCX Output</div>
+              <small>Download blog_output.docx</small>
+            </a>
+            <a id="imageLink" class="download-card" href="/download/image">
+              <div>Compressed Image</div>
+              <small>Download image.jpg</small>
+            </a>
+          </div>
+
+          <div class="meta">
+            <p><strong>Docx Path:</strong> <span id="docxPath"></span></p>
+            <p><strong>Image Path:</strong> <span id="imagePath"></span></p>
+          </div>
+        </div>
+
+        <div id="errorState" class="hidden error-box">
+          <h3>Generation failed</h3>
+          <p id="errorText"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
